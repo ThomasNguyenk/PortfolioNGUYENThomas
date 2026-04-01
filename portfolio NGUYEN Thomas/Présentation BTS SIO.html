@@ -1,0 +1,318 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <link rel="icon" type="image/png" href="https://img.pikbest.com/backgrounds/20191220/simple-style-dragon-and-phoenix-showing-auspicious-chinese-style-red-background_1908270.jpg!bw700">
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;600;700;800&display=swap" rel="stylesheet">
+    <title>Présentation du BTS SIO – Thomas Nguyen</title>
+
+    <style>
+        * { margin: 0; padding: 0; box-sizing: border-box; }
+
+        body {
+            font-family: "Poppins", Arial, sans-serif;
+            color: #f1f1f1;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            min-height: 100vh;
+            padding-top: 130px; 
+            background: url('https://i.pinimg.com/originals/59/69/84/59698460a33a71e42ddf46e185e17737.gif') no-repeat center center fixed;
+            background-size: cover;
+            background-attachment: fixed;
+            overflow-x: hidden;
+        }
+
+        /* Effet de grille */
+        body::before {
+            content: '';
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background-image: 
+                linear-gradient(rgba(255, 0, 255, 0.1) 1px, transparent 1px),
+                linear-gradient(90deg, rgba(255, 0, 255, 0.1) 1px, transparent 1px);
+            background-size: 50px 50px;
+            pointer-events: none;
+            opacity: 0.3;
+        }
+
+        /* Bandeau de navigation futuriste */
+        .bandeau {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            background: rgba(10, 5, 25, 0.95);
+            border-bottom: 2px solid #ff00ff;
+            box-shadow: 0 0 30px rgba(255, 0, 255, 0.5);
+            backdrop-filter: blur(15px);
+            z-index: 1000;
+            padding: 15px 40px;
+        }
+
+        nav {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 8px;
+            justify-content: center;
+            align-items: center;
+        }
+
+        nav a {
+            color: #f1f1f1;
+            text-decoration: none;
+            padding: 8px 15px;
+            font-weight: 500;
+            font-size: 0.85em;
+            border-radius: 8px;
+            border: 1px solid transparent;
+            transition: all 0.3s ease;
+            position: relative;
+            white-space: nowrap;
+        }
+
+        nav a:hover, nav a.active {
+            color: #ff00ff;
+            text-shadow: 0 0 10px #ff00ff;
+            border-color: rgba(255, 0, 255, 0.5);
+            background: rgba(255, 0, 255, 0.1);
+        }
+
+        /* Header futuriste */
+        header {
+            text-align: center;
+            margin-bottom: 50px;
+            z-index: 1;
+            position: relative;
+        }
+
+        header h1 {
+            font-size: 3.5em;
+            font-weight: 800;
+            -webkit-text-fill-color: transparent;
+            animation: glow 2s ease-in-out infinite alternate;
+            text-transform: uppercase;
+            letter-spacing: 2px;
+        }
+
+        @keyframes glow {
+            from { 
+                filter: drop-shadow(0 0 20px rgba(255, 0, 255, 0.8));
+                transform: scale(1);
+            }
+            to { 
+                filter: drop-shadow(0 0 40px rgba(0, 255, 255, 1));
+                transform: scale(1.02);
+            }
+        }
+
+        section {
+            width: 90%;
+            max-width: 1200px;
+            background: rgba(20, 10, 40, 0.8);
+            border: 2px solid #ff00ff;
+            border-radius: 20px;
+            padding: 40px 50px;
+            margin-bottom: 40px;
+            box-shadow: 0 0 50px rgba(255, 0, 255, 0.4);
+            position: relative;
+            overflow: hidden;
+            animation: fadeInUp 0.8s ease forwards;
+        }
+
+        section::before {
+            content: '';
+            position: absolute;
+            top: -50%;
+            left: -50%;
+            width: 200%;
+            height: 200%;
+            background: radial-gradient(circle, rgba(255, 0, 255, 0.1) 0%, transparent 70%);
+            animation: rotate 20s linear infinite;
+        }
+
+        @keyframes rotate {
+            from { transform: rotate(0deg); }
+            to { transform: rotate(360deg); }
+        }
+
+        @keyframes fadeInUp {
+            from {
+                opacity: 0;
+                transform: translateY(30px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        h2 {
+            color: #ff00ff;
+            font-size: 2em;
+            font-weight: 700;
+            margin-bottom: 20px;
+            text-shadow: 0 0 20px rgba(255, 0, 255, 0.8);
+            border-left: 5px solid #ff00ff;
+            padding-left: 20px;
+            position: relative;
+            z-index: 1;
+        }
+
+        p {
+            color: #e0e0e0;
+            font-size: 1.1em;
+            margin-bottom: 30px;
+            line-height: 1.6;
+            position: relative;
+            z-index: 1;
+            text-align: justify;
+        }
+
+        table {
+            width: 100%;
+            border-collapse: separate;
+            border-spacing: 0;
+            margin-top: 30px;
+            position: relative;
+            z-index: 1;
+            overflow: hidden;
+            border-radius: 15px;
+        }
+
+        thead {
+            background: linear-gradient(135deg, #ff00ff, #00ffff);
+        }
+
+        thead th {
+            color: #000;
+            font-weight: 700;
+            padding: 20px;
+            text-align: left;
+            font-size: 1.1em;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+        }
+
+        tbody {
+            background: rgba(30, 10, 50, 0.6);
+        }
+
+        tbody tr {
+            border-bottom: 1px solid rgba(255, 0, 255, 0.2);
+            transition: all 0.3s ease;
+        }
+
+        tbody tr:hover {
+            background: rgba(255, 0, 255, 0.2);
+            transform: translateX(5px);
+        }
+
+        td {
+            padding: 20px;
+            color: #e0e0e0;
+            font-size: 1em;
+        }
+
+        /* Footer */
+        footer {
+            text-align: center;
+            color: #aaa;
+            padding: 40px 20px;
+            font-size: 0.9em;
+            margin-top: 60px;
+            border-top: 1px solid rgba(255, 0, 255, 0.3);
+        }
+
+        /* Responsive */
+        @media (max-width: 900px) {
+            body { padding-top: 60px; }
+            header h1 { font-size: 2.5em; }
+            section { padding: 30px 20px; }
+            table thead th, table tbody td { padding: 15px 10px; }
+        }
+
+        @media (max-width: 600px) {
+            header h1 { font-size: 2em; }
+            h2 { font-size: 1.5em; }
+            nav a { font-size: 0.75em; padding: 6px 10px; }
+            table { display: block; overflow-x: auto; }
+        }
+    </style>
+</head>
+<body>
+
+    <!-- BANDEAU -->
+    <div class="bandeau">
+        <nav>
+            <a href="Portfolio_Final.html" class="active">Présentation</a>
+            <a href="Présentation BTS SIO.html">BTS SIO</a>
+            <a href="Certification.html">Certifications</a>
+            <a href="stage.html">Stages</a>
+            <a href="Mon CV.html">CV</a>
+            <a href="https://docs.google.com/spreadsheets/d/10ydHK9XrJ3K-Eg5pl-8DBTASbJKgkqhiErCT9wD-30I/edit?gid=314151492#gid=314151492" target="_blank">Tableau de synthèse</a>
+            <a href="Mes compétences.html">Compétences</a>
+            <a href="Développement informatique.html">Développement</a>
+            <a href="Mon Parcours.html">Cursus Scolaire</a>
+            <a href="veille informationnelle.html">Veille</a>
+            <a href="voyage.html">Voyages</a>
+            <a href="Contact.html">Contact</a>
+        </nav>
+    </div>
+
+    <section>
+        <h2>Qu'est-ce que le BTS SIO ?</h2>
+        <p>
+            Le <strong>BTS Services Informatiques aux Organisations (SIO)</strong> est une formation
+            diplômante en deux ans, conçue pour former des professionnels directement opérationnels
+            dans les domaines du numérique. Il prépare à la conception, la réalisation et la maintenance
+            des services informatiques au sein des entreprises et des administrations.
+            Il se décline en deux options spécialisées, permettant aux étudiants de choisir une voie
+            adaptée à leurs ambitions professionnelles et techniques.
+        </p>
+
+        <table>
+            <thead>
+                <tr>
+                    <th>Option</th>
+                    <th>Description et Missions</th>
+                    <th>Postes et Évolution</th>
+                </tr>
+            </thead>
+            <tbody>
+                <tr>
+                    <td class="option-slam">SLAM</td>
+                    <td>L’option <strong>SLAM (Solutions Logicielles et Applications Métier)</strong> est axée sur le développement, la programmation et la gestion de projets applicatifs.</td>
+                    <td>
+                        <ul>
+                            <li>Développeur d’applications</li>
+                            <li>Analyste programmeur</li>
+                            <li>Chef de projet junior</li>
+                        </ul>
+                    </td>
+                </tr>
+                <tr>
+                    <td class="option-sisr">SISR</td>
+                    <td>L’option <strong>SISR (Solutions d’Infrastructure, Systèmes et Réseaux)</strong> prépare aux métiers liés à la gestion des infrastructures, sécurité et maintenance des équipements informatiques.</td>
+                    <td>
+                        <ul>
+                            <li>Administrateur systèmes et réseaux</li>
+                            <li>Technicien de support informatique</li>
+                            <li>RSSI junior</li>
+                        </ul>
+                    </td>
+                </tr>
+            </tbody>
+        </table>
+    </section>
+
+    <footer>
+        © 2025 - Portfolio de Thomas Nguyen | BTS SIO
+    </footer>
+
+</body>
+</html>

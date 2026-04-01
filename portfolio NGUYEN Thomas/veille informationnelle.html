@@ -1,0 +1,340 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Veille Informationnelle – IA & Entreprises</title>
+<link rel="icon" type="image/png" href="https://img.pikbest.com/backgrounds/20191220/simple-style-dragon-and-phoenix-showing-auspicious-chinese-style-red-background_1908270.jpg!bw700">
+<link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+
+<style>
+/* === RESET === */
+* { margin:0; padding:0; box-sizing:border-box; }
+
+/* === BODY === */
+body {
+  font-family: "Poppins", Arial, sans-serif;
+  color: #f1f1f1;
+  display:flex;
+  flex-direction: column;
+  align-items:center;
+  min-height:100vh;
+  padding-top:130px;
+  background: url('https://i.pinimg.com/originals/59/69/84/59698460a33a71e42ddf46e185e17737.gif') no-repeat center center fixed;
+  background-size: cover;
+  overflow-x:hidden;
+}
+
+/* Grille animée en arrière-plan */
+body::before {
+  content:'';
+  position: fixed;
+  top:0; left:0;
+  width:100%; height:100%;
+  background-image:
+    linear-gradient(rgba(255,0,255,0.08) 1px, transparent 1px),
+    linear-gradient(90deg, rgba(0,255,255,0.08) 1px, transparent 1px);
+  background-size:50px 50px;
+  pointer-events:none;
+  opacity:0.3;
+}
+
+/* === NAVIGATION FUTURISTE === */
+nav {
+  position: fixed;
+  top:0; left:0;
+  width:100%;
+  display:flex;
+  justify-content:center;
+  flex-wrap:wrap;
+  background: rgba(10,5,25,0.95);
+  backdrop-filter: blur(15px);
+  box-shadow:0 0 30px rgba(255,0,255,0.5);
+  z-index:1000;
+  padding:15px 40px;
+  border-bottom:2px solid #ff00ff;
+}
+
+nav a {
+  color:#f1f1f1;
+  text-decoration:none;
+  margin:8px 15px;
+  padding:8px 15px;
+  font-weight:500;
+  font-size:0.9em;
+  border-radius:8px;
+  border:1px solid transparent;
+  transition: all 0.3s ease;
+  white-space: nowrap;
+}
+
+nav a:hover, nav a.active {
+  color:#ff00ff;
+  border-color: rgba(255,0,255,0.5);
+  text-shadow: 0 0 10px #ff00ff;
+  background: rgba(255,0,255,0.1);
+  transform: translateY(-2px);
+}
+
+/* === HEADER === */
+header {
+  text-align:center;
+  margin-bottom:40px;
+}
+
+header h1 {
+  font-size:2rem;
+  color:#ff00ff;
+  text-shadow:0 0 15px rgba(255,0,255,0.5);
+}
+
+header p {
+  color:#cfcfcf;
+  font-size:1.1rem;
+  margin-top:10px;
+}
+
+/* === TIMELINE FUTURISTE === */
+.timeline {
+  position: relative;
+  width: 90%;
+  max-width: 1100px;
+  margin: 0 auto 60px auto;
+}
+
+.timeline::after {
+  content: '';
+  position: absolute;
+  width: 4px;
+  background: linear-gradient(to bottom, #ff00ff, #00ffff);
+  top: 0;
+  bottom: 0;
+  left: 50%;
+  margin-left: -2px;
+}
+
+.timeline-container {
+  padding: 20px 30px;
+  position: relative;
+  width: 50%;
+  opacity:0;
+  transform: translateY(50px);
+  transition: all 0.8s ease;
+}
+
+.timeline-container.left { left:0; }
+.timeline-container.right { left:50%; }
+
+.timeline-container::after {
+  content:'';
+  position: absolute;
+  width:20px; height:20px;
+  background: linear-gradient(135deg,#ff00ff,#00ffff);
+  border: 4px solid #0f172a;
+  border-radius:50%;
+  top:20px;
+  right:-10px;
+  z-index:1;
+}
+
+.timeline-container.right::after { left:-10px; }
+
+.timeline-container.show {
+  opacity:1;
+  transform: translateY(0);
+}
+
+.timeline-content {
+  background: rgba(30,10,50,0.85);
+  padding:25px 30px;
+  border-radius:15px;
+  box-shadow:0 0 30px rgba(255,0,255,0.3);
+  backdrop-filter: blur(10px);
+  display:flex;
+  flex-direction:column;
+  align-items:center;
+  transition: transform 0.3s ease, box-shadow 0.3s ease;
+}
+
+.timeline-content h2, .timeline-content h3 {
+  color:#ff00ff;
+  margin-bottom:10px;
+  text-shadow:0 0 15px rgba(255,0,255,0.5);
+  text-align:center;
+}
+
+.timeline-content p {
+  color:#cfcfcf;
+  margin-bottom:8px;
+  text-align:center;
+}
+
+.timeline-content ul {
+  padding-left:20px;
+  color:#cfcfcf;
+  text-align:left;
+}
+
+.timeline-content img, .timeline-content iframe {
+  max-width:100%;
+  border-radius:10px;
+  margin-bottom:12px;
+}
+
+.timeline-content a {
+  text-decoration:none;
+  background: linear-gradient(135deg,#ff00ff,#00ffff);
+  color:#0f172a;
+  padding:8px 14px;
+  border-radius:8px;
+  font-weight:600;
+  transition: all 0.3s ease;
+}
+
+.timeline-content a:hover {
+  transform: scale(1.05);
+  box-shadow:0 0 25px rgba(255,0,255,0.6);
+}
+
+.timeline-content:hover {
+  transform: translateY(-5px) scale(1.02);
+  box-shadow:0 0 50px rgba(255,0,255,0.6);
+}
+
+/* === IA EMPHASIS === */
+.ia-emphasis {
+  color:#00ffff;
+  font-weight:600;
+  text-shadow:0 0 8px rgba(0,255,255,0.6);
+}
+
+/* Nouveau style pour le résumé */
+.resume-text {
+  font-style: italic;
+  font-size: 0.95em;
+  color: #ccc;
+  margin: 15px 0 20px 0;
+  text-align: left;
+  border-left: 3px solid #ff00ff;
+  padding-left: 15px;
+  line-height: 1.5;
+  width: 100%;
+}
+
+/* === FOOTER === */
+footer {
+  text-align:center;
+  color:#aaa;
+  padding:25px 0;
+  font-size:0.95rem;
+  border-top:1px solid rgba(255,0,255,0.3);
+}
+
+/* === RESPONSIVE === */
+@media(max-width:800px){
+  .timeline-container { width:100%; padding-left:50px; padding-right:25px; }
+  .timeline-container.right { left:0; }
+  .timeline-container.left::after, .timeline-container.right::after { left:20px; }
+}
+</style>
+</head>
+
+<body>
+
+<nav>
+  <a href="Portfolio_Final.html">Présentation</a>
+  <a href="Présentation BTS SIO.html">BTS SIO</a>
+  <a href="Certification.html">Certifications</a>
+  <a href="stage.html">Stages</a>
+  <a href="Mon CV.html">CV</a>
+  <a href="Mes compétences.html">Compétences</a>
+  <a href="Développement informatique.html">Développement</a>
+  <a href="Mon Parcours.html">Cursus Scolaire</a>
+  <a href="veille informationnelle.html" class="active">Veille</a>
+  <a href="voyage.html">Voyages</a>
+  <a href="Contact.html">Contact</a>
+</nav>
+
+<header>
+  <h1>Veille Informationnelle – IA & Entreprises</h1>
+  <p>Suivi des actualités récentes en Intelligence Artificielle, cybersécurité et technologies émergentes.</p>
+</header>
+
+<div class="timeline" id="timeline"></div>
+
+<footer>© 2025 - Thomas Nguyen | BTS SIO SLAM</footer>
+
+<script>
+// Bloc de veille IA
+const veilleBloc = {
+  titre: "Entreprises et Intelligence Artificielle (IA) : L'ère de la Mobilité",
+  texte: [
+    "L'Intelligence Artificielle (IA) est au cœur de la transformation numérique, y compris dans le domaine des téléphones portables et des applications professionnelles.",
+    "Si le terme « intelligence artificielle » est courant, il regroupe plusieurs réalités :",
+    "Des systèmes de science-fiction dotés d’une conscience (IA « forte »).",
+    "Des IA opérationnelles capables d’exécuter des tâches précises (IA « faibles »).",
+    "L’IA combine mathématiques, statistiques et sciences cognitives pour imiter l’humain. Le concept clé aujourd’hui reste l’apprentissage automatique (Machine Learning)."
+  ]
+};
+
+// Articles avec résumé
+const articles = [
+  {titre:"L’intelligence artificielle dans les smartphones: une aubaine pour les métiers de terrain !", lien:"https://www.usinenouvelle.com/blogs/augustin-marty/l-intelligence-artificielle-dans-les-smartphones-une-aubaine-pour-les-metiers-de-terrain.N1040939", image:"https://www.usinenouvelle.com/mediatheque/9/8/1/000925189_image_896x598.jpg", date:"16/12/2020", resume:"Cet article de 2020 explore comment l'IA embarquée dans les smartphones transforme les métiers de terrain, en offrant de nouveaux outils et une efficacité accrue même sans connexion."},
+  {titre:"L’IA générative s’impose dans tous les domaines", lien:"https://www.lemondeinformatique.fr/actualites/lire-l-utilisation-de-l-ia-generative-gagne-du-terrain-dans-les-entreprises-91174.html", image:"https://images.itnewsinfo.com/lmi/articles/grande/000000093150.jpg", date:"02/08/2023", resume:"Analyse de la montée en puissance de l'IA générative en 2023 et de son adoption rapide dans divers secteurs d'activité, bien avant l'engouement grand public."},
+  {titre:"L'IA au service de l'accueil téléphonique !", lien:"https://www.optilib.com/blog/ia-accueil-telephonique", image:"https://www.mon-callcenter.com/images/optilib_logo.png", date:"24/01/2024", resume:"Focus sur l'utilisation de l'IA pour automatiser et améliorer la gestion des appels entrants, optimiser le routage et l'expérience client au premier contact."},
+  {titre:"Les impacts de la 5G sur les entreprises", lien:"https://www.lemonde.fr/emploi/article/2024/02/28/l-intelligence-artificielle-s-installe-dans-le-quotidien-des-salaries_6218978_1698637.html", image:"https://www.lde.fr/wp-content/uploads/2024/09/le-monde-logo-redim.png", date:"28/02/2024", resume:"Cet article examine comment la 5G, en tandem avec l'IA, modifie le quotidien des salariés et ouvre la voie à de nouvelles applications industrielles (IoT, maintenance prédictive)."},
+  {titre:"L’IA s’installe dans le quotidien des salariés", lien:"https://www.lemonde.fr/emploi/article/2024/02/28/l-intelligence-artificielle-s-installe-dans-le-quotidien-des-salaries_6218978_1698637.html", image:"https://www.lde.fr/wp-content/uploads/2024/09/le-monde-logo-redim.png", date:"28/02/2024", resume:"Observation sur l'intégration progressive de l'IA dans les outils quotidiens (suites bureautiques, CRM, outils de collaboration), modifiant les flux de travail."},
+  {titre:"Samsung, Google, Apple etc. : l’intelligence artificielle incontournable sur les smartphones ?", lien:"https://www.rtbf.be/article/samsung-google-apple-etc-l-intelligence-artificielle-incontournable-sur-les-smartphones-11432503", image:"https://static-content.rtbf.be/article/image/770x433/b/9/8/e5841df2166dd424a57127423d276bbe-1725976669.jpg?webp=1", date:"10/09/2024", resume:"La course des géants de la tech pour intégrer des fonctionnalités d'IA avancées (édition photo, assistants, traduction) directement au cœur de leurs nouveaux smartphones."},
+  {titre:"L’IA générative dans les entreprises : le dialogue social se fait attendre", lien:"https://www.lemonde.fr/economie/article/2025/02/06/l-ia-generative-dans-les-entreprises-le-dialogue-social-se-fait-attendre_6534123_3234.html", image:"https://img.lemde.fr/2025/02/07/0/0/2114/2740/556/0/75/0/d780373_sirius-fs-upload-1-jn7k7z7tvg9a-1738922144553-31987073.jpg", date:"07/02/2025", resume:"Mise en lumière des défis sociaux et de la nécessité d'un dialogue entre direction et salariés face à l'arrivée rapide de l'IA générative et son impact sur les métiers."},
+  {titre:"L'adoption de l'IA pulvérise le record historique des téléphones portables : AWS", lien:"https://www.clubic.com/actualite-552927-l-adoption-de-l-intelligence-artificielle-pulverise-le-record-historique-des-telephones-portables.html", image:"https://pic.clubic.com/ff0b23e52261660/1024x771/smart/aws-re-invents-2024.webp", date:"08/02/2025", resume:"Selon AWS, la vitesse d'adoption de l'IA en entreprise dépasse celle de toutes les technologies précédentes, y compris le mobile, indiquant une transformation très rapide."},
+  {titre:"IA et télécoms : Bouygues, Free et Orange misent sur l’intelligence artificielle", lien:"https://www.lemonde.fr/economie/article/2025/02/06/l-ia-generative-dans-les-entreprises-le-dialogue-social-se-fait-attendre_6534123_3234.html", image:"https://www.zoneadsl.com/_next/image?url=https%3A%2F%2Fcdn.sanity.io%2Fimages%2Fdwb5rz3t%2Fproduction%2Fb3a451a62fda1a7b478c2cc0fa65b6e426f02400-2460x1200.png&w=1080&q=75", date:"14/02/2025", resume:"Comment les grands opérateurs télécom français utilisent l'IA pour optimiser leurs réseaux, leur service client (chatbots, diagnostics) et développer de nouvelles offres."},
+  {titre:"Quelles sont les entreprises qui utilisent l'Intelligence ArtificIelle ?", lien:"https://www.nexa.fr/post/lintelligence-artificielle-au-sein-des-entreprises", image:"https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcTatuKj6yEHf2zJtdjbTTZzskQIgCKFfbJx_w&s", date:"18/07/2025", resume:"Panorama des cas d'usage de l'IA dans différentes entreprises et secteurs (banque, santé, industrie, marketing), illustrant la diversité des applications concrètes."},
+  {titre:"L’intelligence artificielle dans la téléphonie d’entreprise : mutation profonde ou révolution durable ?", lien:"https://www.ubefone.com/post/ia-et-telephonie-dentreprise", image:"https://cdn.prod.website-files.com/6690eb7555371864d08dfda2/67f4e4051e3971c4b85adc7c_Telephonie-entreprise-IA.png", date:"04/08/2025", resume:"Analyse de l'impact de l'IA sur les systèmes de téléphonie d'entreprise (VOIP, softphones), allant de la transcription automatique à l'analyse des sentiments en temps réel."},
+  {titre:"Régulation européenne freine l’IA sur smartphone en entreprise", lien:"https://www.lemonde.fr/economie/article/2025/10/08/google-et-apple-accusent-la-regulation-europeenne-du-numerique-d-empecher-le-lancement-de-services-d-ia-en-france_6645004_3234.html", image:"https://img.lemde.fr/2025/10/07/0/0/5208/3472/556/0/75/0/da89c2d_upload-1-evqjvpdztffc-063-1561067038.jpg", date:"09/10/2025", resume:"L'impact des nouvelles régulations européennes (comme le DMA) sur le déploiement des dernières fonctionnalités d'IA par Apple et Google sur leurs appareils en Europe."}
+];
+
+const timeline = document.getElementById('timeline');
+
+// Ajout du bloc IA
+const veilleContainer = document.createElement('div');
+veilleContainer.className = 'timeline-container left';
+veilleContainer.innerHTML = `
+  <div class="timeline-content">
+    <h2>${veilleBloc.titre}</h2>
+    ${veilleBloc.texte.map(t=>{
+      if(t.startsWith("Des")) return `<ul><li>${t}</li></ul>`;
+      else return `<p>${t}</p>`;
+    }).join('')}
+  </div>
+`;
+timeline.appendChild(veilleContainer);
+
+// Boucle pour tous les articles
+articles.forEach((a,i)=>{
+  const container = document.createElement('div');
+  container.className = 'timeline-container ' + (i%2===0?'right':'left');
+  container.innerHTML = `
+    <div class="timeline-content">
+      <img src="${a.image}" alt="${a.titre}">
+      <h2>${a.titre} – ${a.date}</h2>
+      <p class="resume-text">${a.resume}</p>
+      <a href="${a.lien}" target="_blank">Voir l'article</a>
+    </div>
+  `;
+  timeline.appendChild(container);
+});
+
+// Observer pour apparition/disparition au scroll
+const containers = document.querySelectorAll('.timeline-container');
+const observer = new IntersectionObserver(entries=>{
+  entries.forEach(entry=>{
+    if(entry.isIntersecting) entry.target.classList.add('show');
+    else entry.target.classList.remove('show'); // disparait quand on remonte
+  });
+},{threshold:0.2});
+
+containers.forEach(container => observer.observe(container));
+</script>
+
+</body>
+</html>

@@ -1,0 +1,428 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Mes Compétences – Thomas Nguyen</title>
+<link rel="icon" type="image/png" href="https://img.pikbest.com/backgrounds/20191220/simple-style-dragon-and-phoenix-showing-auspicious-chinese-style-red-background_1908270.jpg!bw700">
+<link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;600;700&display=swap" rel="stylesheet">
+
+<style>
+* { margin: 0; padding: 0; box-sizing: border-box; }
+
+body {
+  font-family: "Poppins", Arial, sans-serif;
+  color: #f1f1f1;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  min-height: 100vh;
+  padding-top: 130px;
+  background: url('https://i.pinimg.com/originals/59/69/84/59698460a33a71e42ddf46e185e17737.gif') no-repeat center center fixed;
+  background-size: cover;
+  overflow-x: hidden;
+}
+
+/* ================================================================== */
+/*    MENU FUTURISTE (identique à la page “Cursus scolaire”)          */
+/* ================================================================== */
+.bandeau {
+    position: fixed;
+    top: 0; left: 0;
+    width: 100%;
+    background: rgba(10,5,25,0.95);
+    border-bottom: 2px solid #ff00ff;
+    box-shadow: 0 0 30px rgba(255,0,255,0.5);
+    backdrop-filter: blur(15px);
+    z-index: 1000;
+    padding: 15px 40px;
+}
+
+nav {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px;
+    justify-content: center;
+    align-items: center;
+}
+
+nav a {
+    color: #f1f1f1;
+    text-decoration: none;
+    padding: 8px 15px;
+    font-weight: 500;
+    font-size: 0.85em;
+    border-radius: 8px;
+    border: 1px solid transparent;
+    transition: all 0.3s ease;
+    white-space: nowrap;
+}
+
+nav a:hover, nav a.active {
+    color: #ff00ff;
+    text-shadow: 0 0 10px #ff00ff;
+    border-color: rgba(255,0,255,0.5);
+    background: rgba(255,0,255,0.1);
+}
+
+/* ================================================================== */
+/*                          HEADER                                    */
+/* ================================================================== */
+header {
+  text-align: center;
+  margin-bottom: 40px;
+  animation: fadeIn 1s ease forwards;
+}
+
+header h1 {
+  font-size: 2.8rem;
+  color: #ff00dd;
+  text-shadow: 0 0 15px rgba(129, 43, 146, 0.6);
+}
+
+/* ================================================================== */
+/*                          SECTIONS                                   */
+/* ================================================================== */
+section {
+  width: 90%;
+  max-width: 950px;
+  background: linear-gradient(145deg, #1e293b, #111827);
+  border-radius: 18px;
+  box-shadow: 0 10px 25px rgba(0,0,0,0.5);
+  padding: 35px;
+  margin-bottom: 40px;
+  position: relative;
+  overflow: hidden;
+  transform: translateY(50px);
+  opacity: 0;
+  transition: all 0.8s ease;
+}
+
+section.visible {
+  opacity: 1;
+  transform: translateY(0);
+}
+
+section::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(135deg, rgba(0,229,255,0.12), transparent);
+  pointer-events: none;
+  border-radius: 18px;
+}
+
+section:hover {
+  transform: translateY(-5px) scale(1.01);
+  box-shadow: 0 15px 40px rgba(0,229,255,0.25);
+}
+
+h2 {
+  color: #5200b1;
+  border-bottom: 2px solid #800059;
+  margin-bottom: 20px;
+  padding-bottom: 5px;
+  text-shadow: 0 0 8px rgba(0, 89, 99, 0.3);
+}
+
+/* TABLE */
+table {
+  width: 100%;
+  border-collapse: collapse;
+  border-radius: 10px;
+  overflow: hidden;
+  margin-top: 15px;
+  background: #1f2937;
+  box-shadow: 0 0 15px rgba(0,229,255,0.15);
+}
+
+thead {
+  background-color: #f700ff;
+  color: #0f172a;
+  text-transform: uppercase;
+  font-weight: 600;
+}
+
+th, td {
+  padding: 15px 20px;
+  text-align: left;
+  border-bottom: 1px solid rgba(255,255,255,0.05);
+}
+
+tbody tr:hover {
+  background-color: rgba(0,229,255,0.1);
+  transition: 0.3s;
+}
+
+/* JAUGE */
+.jauge {
+  height: 14px;
+  background: rgba(255,255,255,0.1);
+  border-radius: 10px;
+  overflow: hidden;
+  width: 100%;
+  margin-top: 6px;
+  box-shadow: inset 0 0 8px rgba(0,0,0,0.5);
+}
+
+.jauge-bar {
+  height: 100%;
+  width: 0;
+  background: linear-gradient(90deg, #ffffff, #0078ff);
+  transition: width 1.2s ease-out;
+}
+
+/* FOOTER */
+footer {
+  text-align: center;
+  color: #aaa;
+  padding: 40px 20px;
+  font-size: 0.9em;
+  margin-top: 40px;
+}
+</style>
+</head>
+
+
+<body>
+
+ <!-- BANDEAU -->
+    <div class="bandeau">
+        <nav>
+            <a href="Portfolio_Final.html" class="active">Présentation</a>
+            <a href="Présentation BTS SIO.html">BTS SIO</a>
+            <a href="Certification.html">Certifications</a>
+            <a href="stage.html">Stages</a>
+            <a href="Mon CV.html">CV</a>
+            <a href="https://docs.google.com/spreadsheets/d/10ydHK9XrJ3K-Eg5pl-8DBTASbJKgkqhiErCT9wD-30I/edit?gid=314151492#gid=314151492" target="_blank">Tableau de synthèse</a>
+            <a href="Mes compétences.html">Compétences</a>
+            <a href="Développement informatique.html">Développement</a>
+            <a href="Mon Parcours.html">Cursus Scolaire</a>
+            <a href="veille informationnelle.html">Veille</a>
+            <a href="voyage.html">Voyages</a>
+            <a href="Contact.html">Contact</a>
+        </nav>
+    </div>
+
+
+<header>
+  <h1>Mes Compétences, Programmes et Outils 💡</h1>
+</header>
+
+<section>
+  <h2>Compétences Techniques</h2>
+  <table>
+    <thead>
+      <tr>
+        <th>Domaine</th>
+        <th>Compétence</th>
+        <th>Niveau</th>
+      </tr>
+    </thead>
+    <tbody>
+      <tr>
+        <td>Développement Web</td>
+        <td>HTML, CSS, JavaScript, PHP</td>
+        <td>
+          Débutant
+          <div class="jauge">
+            <div class="jauge-bar" data-level="Débutant"></div>
+          </div>
+        </td>
+      </tr>
+      <tr>
+        <td>Base de données</td>
+        <td>MySQL, SQL Server</td>
+        <td>
+          Débutant
+          <div class="jauge">
+            <div class="jauge-bar" data-level="Débutant"></div>
+          </div>
+        </td>
+      </tr>
+      <tr>
+        <td>Programmation</td>
+        <td>Python, Java, C#</td>
+        <td>
+          Débutant
+          <div class="jauge">
+            <div class="jauge-bar" data-level="Débutant"></div>
+          </div>
+        </td>
+      </tr>
+      <tr>
+        <td>Gestion de projet</td>
+        <td>Travail de groupe, planification</td>
+        <td>
+          Bon niveau
+          <div class="jauge">
+            <div class="jauge-bar" data-level="Bon niveau"></div>
+          </div>
+        </td>
+      </tr>
+    </tbody>
+  </table>
+</section>
+
+<section>
+  <h2>Programmes et Outils</h2>
+
+  <!-- Langages de Programmation -->
+  <h3 class="category-title">Langages de Programmation</h3>
+  <div class="tools-grid">
+    <div class="tool-card">
+      <img src="https://talks.freelancerepublik.com/wp-content/uploads/2021/11/phplogo.jpeg" alt="PHP">
+      <p>PHP</p>
+    </div>
+    <div class="tool-card">
+      <img src="https://cdn.vectorstock.com/i/1000v/93/89/c-programming-logo-vector-30039389.jpg" alt="C#">
+      <p>C#</p>
+    </div>
+    <div class="tool-card">
+      <img src="https://94fa3c88.delivery.rocketcdn.me/wp-content/uploads/2024/01/javascript-datascientest-scaled.jpg" alt="JS">
+      <p>JavaScript</p>
+    </div>
+    <div class="tool-card">
+      <img src="https://upload.wikimedia.org/wikipedia/commons/c/c3/Python-logo-notext.svg" alt="Python">
+      <p>Python</p>
+    </div>
+    <div class="tool-card">
+      <img src="https://upload.wikimedia.org/wikipedia/commons/0/0a/Java_programming_language_logo.svg" alt="Java">
+      <p>Java</p>
+    </div>
+  </div>
+
+  <!-- Frameworks & Bibliothèques -->
+  <h3 class="category-title">Frameworks & Bibliothèques</h3>
+  <div class="tools-grid">
+    <div class="tool-card">
+      <img src="https://upload.wikimedia.org/wikipedia/commons/5/5d/Symfony_logo.svg" alt="Symfony">
+      <p>Symfony</p>
+    </div>
+    <div class="tool-card">
+      <img src="https://upload.wikimedia.org/wikipedia/commons/9/9a/Laravel.svg" alt="Laravel">
+      <p>Laravel</p>
+    </div>
+    <div class="tool-card">
+      <img src="https://upload.wikimedia.org/wikipedia/commons/a/a7/React-icon.svg" alt="React">
+      <p>React</p>
+    </div>
+    <div class="tool-card">
+      <img src="https://cdn3d.iconscout.com/3d/free/thumb/free-vuejs-3d-logo-png-download-3640297.png?f=webp" alt="VueJS">
+      <p>VueJS</p>
+    </div>
+  </div>
+
+  <!-- Éditeurs et IDEs -->
+  <h3 class="category-title">Éditeurs et IDEs</h3>
+  <div class="tools-grid">
+    <div class="tool-card">
+      <img src="https://upload.wikimedia.org/wikipedia/commons/9/9a/Visual_Studio_Code_1.35_icon.svg" alt="VS Code">
+      <p>VS Code</p>
+    </div>
+    <div class="tool-card">
+      <img src="https://e7.pngegg.com/pngimages/381/887/png-clipart-phpstorm-integrated-development-environment-webstorm-program-logo-purple-violet.png" alt="PHPStorm">
+      <p>PHPStorm</p>
+    </div>
+    <div class="tool-card">
+      <img src="https://i.ytimg.com/vi/XoUvOTiVaDc/maxresdefault.jpg" alt="Eclipse">
+      <p>Eclipse</p>
+    </div>
+    <div class="tool-card">
+      <img src="https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcRwSk4uGkiYyY-J90t3plfLGrW-zTCeT4AvK8Hv_ZHlPqQ7yP9d5M1B6Rjuq7kNyortdWM&usqp=CAU" alt="Notepad++">
+      <p>Notepad++</p>
+    </div>
+    <div class="tool-card">
+      <img src="https://upload.wikimedia.org/wikipedia/commons/0/07/Notepad_Win11.svg" alt="Bloc-notes">
+      <p>Bloc-notes</p>
+    </div>
+  </div>
+
+  <!-- Bases de Données -->
+  <h3 class="category-title">Bases de Données</h3>
+  <div class="tools-grid">
+    <div class="tool-card">
+      <img src="https://www.mysql.com/common/logos/logo-mysql-170x115.png" alt="MySQL">
+      <p>MySQL</p>
+    </div>
+    <div class="tool-card">
+      <img src="https://img.utdstc.com/icon/981/2d8/9812d89705787310adf08f0edf758921b8d551e8329c8d8c5eeabf4d06b08378:200" alt="SQL Server">
+      <p>SQL Server</p>
+    </div>
+    <div class="tool-card">
+      <img src="https://www.geekandjob.com/uploads/wiki/068de34389389a3f2194421a99cdf7f0.png" alt="Laragon">
+      <p>Laragon</p>
+    </div>
+  </div>
+
+  <!-- Gestion de Version -->
+  <h3 class="category-title">Gestion de Version</h3>
+  <div class="tools-grid">
+    <div class="tool-card">
+      <img src="https://upload.wikimedia.org/wikipedia/commons/3/3f/Git_icon.svg" alt="Git">
+      <p>Git</p>
+    </div>
+    <div class="tool-card">
+      <img src="https://logolook.net/wp-content/uploads/2022/12/GitHub-Logo.png" alt="GitHub">
+      <p>GitHub</p>
+    </div>
+    <div class="tool-card">
+      <img src="https://res.cloudinary.com/forest2/image/fetch/w_600/https://images.ctfassets.net/18a90cmjmaj9/5cg25LlXj7xzL6wLD7DbmW/e17b24e91db969662283e5a80ca5208c/cover.png" alt="Gitlab">
+      <p>GitLab</p>
+    </div>
+  </div>
+</section>
+
+
+<footer>
+  © 2025 - Thomas Nguyen | BTS SIO SLAM
+</footer>
+
+<script>
+// Apparition fluide des sections et cartes
+const sections = document.querySelectorAll("section");
+const observer = new IntersectionObserver((entries) => {
+  entries.forEach(entry => {
+    if (entry.isIntersecting) {
+      entry.target.classList.add("visible");
+
+      // Animation des jauges
+      const bars = entry.target.querySelectorAll(".jauge-bar");
+      bars.forEach(bar => {
+        const level = bar.getAttribute('data-level');
+        if (level === "Débutant") bar.style.width = '40%';
+        if (level === "Intermédiaire") bar.style.width = '60%';
+        if (level === "Bon niveau") bar.style.width = '80%';
+        if (level === "Avancé") bar.style.width = '95%';
+      });
+
+      // Animation des cartes outils
+      const cards = entry.target.querySelectorAll(".tool-card");
+      cards.forEach((card, i) => {
+        setTimeout(() => card.classList.add("visible"), i * 150);
+      });
+    }
+  });
+}, { threshold: 0.2 });
+
+sections.forEach(section => observer.observe(section));
+
+// Lien actif
+const currentPage = window.location.pathname.split("/").pop();
+document.querySelectorAll("nav a").forEach(link => {
+  const href = link.getAttribute("href");
+  if (href === currentPage) link.classList.add("active");
+});
+
+// Agrandissement des cartes au clic
+const toolCards = document.querySelectorAll(".tool-card");
+toolCards.forEach(card => {
+  card.addEventListener("click", () => {
+    toolCards.forEach(c => { if(c !== card) c.classList.remove("expanded"); });
+    card.classList.toggle("expanded");
+  });
+});
+</script>
+
+</body>
+</html>

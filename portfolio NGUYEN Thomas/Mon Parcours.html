@@ -1,0 +1,446 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<link rel="icon" type="image/png" href="https://img.pikbest.com/backgrounds/20191220/simple-style-dragon-and-phoenix-showing-auspicious-chinese-style-red-background_1908270.jpg!bw700">
+<link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;600;700;800&display=swap" rel="stylesheet">
+<title>Mon Parcours Scolaire – Thomas Nguyen</title>
+
+<style>
+    * { margin: 0; padding: 0; box-sizing: border-box; }
+
+    body {
+        font-family: "Poppins", Arial, sans-serif;
+        color: #f1f1f1;
+        display:flex;
+        flex-direction: column;
+        align-items:center;
+        min-height:100vh;
+        padding-top:130px;
+        background: url('https://i.pinimg.com/originals/59/69/84/59698460a33a71e42ddf46e185e17737.gif') no-repeat center center fixed;
+        background-size: cover;
+        overflow-x:hidden;
+    }
+
+    /* Bandeau futuriste */
+    .bandeau {
+        position: fixed;
+        top: 0; left: 0;
+        width: 100%;
+        background: rgba(10,5,25,0.95);
+        border-bottom: 2px solid #ff00ff;
+        box-shadow: 0 0 30px rgba(255,0,255,0.5);
+        backdrop-filter: blur(15px);
+        z-index: 1000;
+        padding: 15px 40px;
+    }
+
+    nav {
+        display: flex;
+        flex-wrap: wrap;
+        gap: 8px;
+        justify-content: center;
+        align-items: center;
+    }
+
+    nav a {
+        color: #f1f1f1;
+        text-decoration: none;
+        padding: 8px 15px;
+        font-weight: 500;
+        font-size: 0.85em;
+        border-radius: 8px;
+        border: 1px solid transparent;
+        transition: all 0.3s ease;
+        white-space: nowrap;
+    }
+
+    nav a:hover, nav a.active {
+        color: #ff00ff;
+        text-shadow: 0 0 10px #ff00ff;
+        border-color: rgba(255,0,255,0.5);
+        background: rgba(255,0,255,0.1);
+    }
+
+    .container {
+        max-width: 1200px;
+        width: 100%;
+        margin: 60px auto;
+        background: rgba(255, 255, 255, 0.03);
+        backdrop-filter: blur(10px);
+        border-radius: 30px;
+        padding: 50px;
+        box-shadow: 0 25px 50px rgba(0, 0, 0, 0.5);
+        border: 1px solid rgba(255, 255, 255, 0.1);
+        position: relative;
+    }
+
+    .header {
+        text-align: center;
+        margin-bottom: 60px;
+        position: relative;
+    }
+
+    .name {
+        font-size: 48px;
+        font-weight: 700;
+        -webkit-text-fill-color: transparent;
+        margin-bottom: 10px;
+        animation: glow 2s ease-in-out infinite;
+    }
+
+    @keyframes glow {
+        0%, 100% { filter: drop-shadow(0 0 10px rgba(79, 172, 254, 0.5)); }
+        50% { filter: drop-shadow(0 0 20px rgba(79, 172, 254, 0.8)); }
+    }
+
+    .subtitle {
+        font-size: 20px;
+        color: rgba(255, 255, 255, 0.7);
+        letter-spacing: 2px;
+    }
+
+    .timeline {
+        position: relative;
+        padding-left: 40px;
+    }
+
+    .timeline::before {
+        content: '';
+        position: absolute;
+        left: 0;
+        top: 0;
+        bottom: 0;
+        width: 3px;
+        background: linear-gradient(180deg, #4facfe 0%, #00f2fe 100%);
+        box-shadow: 0 0 20px rgba(79, 172, 254, 0.5);
+    }
+
+    .timeline-item {
+        position: relative;
+        margin-bottom: 50px;
+        padding-left: 40px;
+        opacity: 0;
+        animation: fadeInUp 0.6s forwards;
+    }
+
+    .timeline-item:nth-child(1) { animation-delay: 0.1s; }
+    .timeline-item:nth-child(2) { animation-delay: 0.2s; }
+    .timeline-item:nth-child(3) { animation-delay: 0.3s; }
+    .timeline-item:nth-child(4) { animation-delay: 0.4s; }
+    .timeline-item:nth-child(5) { animation-delay: 0.5s; }
+    .timeline-item:nth-child(6) { animation-delay: 0.6s; }
+    .timeline-item:nth-child(7) { animation-delay: 0.7s; }
+
+    @keyframes fadeInUp {
+        from { opacity: 0; transform: translateY(30px); }
+        to { opacity: 1; transform: translateY(0); }
+    }
+
+    .timeline-dot {
+        position: absolute;
+        left: -49px;
+        top: 5px;
+        width: 20px;
+        height: 20px;
+        border-radius: 50%;
+        background: linear-gradient(135deg, #4facfe, #00f2fe);
+        box-shadow: 0 0 20px rgba(79, 172, 254, 0.8);
+        border: 3px solid #0f0c29;
+        z-index: 1;
+    }
+
+    .timeline-content {
+        background: rgba(255, 255, 255, 0.05);
+        border-radius: 15px;
+        padding: 25px;
+        border: 1px solid rgba(79, 172, 254, 0.2);
+        transition: all 0.3s ease;
+        position: relative;
+        overflow: hidden;
+    }
+
+    .timeline-content::before {
+        content: '';
+        position: absolute;
+        top: 0;
+        left: -100%;
+        width: 100%;
+        height: 100%;
+        background: linear-gradient(90deg, transparent, rgba(79, 172, 254, 0.1), transparent);
+        transition: left 0.5s;
+    }
+
+    .timeline-content:hover::before {
+        left: 100%;
+    }
+
+    .timeline-content:hover {
+        background: rgba(255, 255, 255, 0.08);
+        border-color: rgba(79, 172, 254, 0.5);
+        transform: translateX(5px);
+        box-shadow: 0 10px 30px rgba(79, 172, 254, 0.2);
+    }
+
+    .year {
+        display: inline-block;
+        background: linear-gradient(135deg, #4facfe, #00f2fe);
+        color: #0f0c29;
+        padding: 5px 15px;
+        border-radius: 20px;
+        font-weight: 700;
+        font-size: 14px;
+        margin-bottom: 15px;
+        box-shadow: 0 5px 15px rgba(79, 172, 254, 0.3);
+    }
+
+    .degree {
+        font-size: 24px;
+        color: #fff;
+        font-weight: 600;
+        margin-bottom: 10px;
+    }
+
+    .institution {
+        font-size: 18px;
+        color: #4facfe;
+        margin-bottom: 10px;
+        font-weight: 500;
+    }
+
+    .image-section {
+        margin-top: 20px;
+        text-align: center;
+    }
+
+    .school-image {
+        max-width: 200px;
+        max-height: 200px;
+        border-radius: 10px;
+        border: 2px solid rgba(79, 172, 254, 0.5);
+        box-shadow: 0 5px 15px rgba(79, 172, 254, 0.3);
+        animation: zoomIn 0.5s ease;
+        cursor: pointer;
+    }
+
+    @keyframes zoomIn {
+        from { opacity: 0; transform: scale(0.8); }
+        to { opacity: 1; transform: scale(1); }
+    }
+
+    footer { 
+        text-align: center; 
+        color: #aaa; 
+        padding: 40px 20px; 
+        font-size: 0.9em; 
+        margin-top: 40px;
+    }
+
+    /* ------------------------------ */
+    /* LIGHTBOX (image en grand)      */
+    /* ------------------------------ */
+
+    .modal {
+        display: none;
+        position: fixed;
+        justify-content: center;
+        align-items: center;
+        top: 0;
+        left: 0;
+        width: 100%;
+        height: 100%;
+        background: rgba(0,0,0,0.8);
+        backdrop-filter: blur(5px);
+        z-index: 2000;
+    }
+
+    .modal-content {
+        max-width: 90%;
+        max-height: 90%;
+        border-radius: 15px;
+        box-shadow: 0 0 25px rgba(79,172,254,0.7);
+        animation: zoomInModal 0.3s ease;
+    }
+
+    @keyframes zoomInModal {
+        from { transform: scale(0.7); opacity: 0; }
+        to { transform: scale(1); opacity: 1; }
+    }
+
+    .close {
+        position: absolute;
+        top: 20px;
+        right: 40px;
+        font-size: 50px;
+        color: #fff;
+        cursor: pointer;
+        text-shadow: 0 0 10px #4facfe;
+    }
+</style>
+</head>
+
+<body>
+
+<div class="bandeau">
+    <nav>
+        <a href="Portfolio_Final.html">Présentation</a>
+        <a href="Présentation BTS SIO.html">BTS SIO</a>
+        <a href="Certification.html">Certifications</a>
+        <a href="stage.html">Stages</a>
+        <a href="Mon CV.html">CV</a>
+        <a href="https://drive.google.com/file/d/1t2z4JzLr-dAYPv38y1x7jaCOUV2eSsbb/view" target="_blank">Tableau de synthèse</a>
+        <a href="Mes compétences.html">Compétences</a>
+        <a href="Développement informatique.html">Développement</a>
+        <a href="Mon Parcours.html" class="active">Cursus Scolaire</a>
+        <a href="veille informationnelle.html">Veille</a>
+        <a href="voyage.html">Voyages</a>
+        <a href="Contact.html">Contact</a>
+    </nav>
+</div>
+
+<div class="container">
+
+    <div class="header">
+        <h1 class="name">THOMAS NGUYEN</h1>
+        <h1>Mon Cursus Scolaire</h1>
+        <p class="subtitle">PARCOURS ACADÉMIQUE</p>
+    </div>
+
+    <div class="timeline">
+
+        <!-- ITEMS du cursus scolaire -->
+        <!-- 6e -->
+        <div class="timeline-item">
+            <div class="timeline-dot"></div>
+            <div class="timeline-content">
+                <span class="year">2014-2015</span>
+                <h3 class="degree">6ème</h3>
+                <p class="institution">Collège Daniel Mayer</p>
+                <div class="image-section">
+                    <img src="https://zupdeco.org/wp-content/uploads/2022/10/PGGAK52RDVYWJLHUSORY3P5JTM.jpg" 
+                         alt="Collège Daniel Mayer" class="school-image">
+                </div>
+            </div>
+        </div>
+
+        <!-- 5e → 3e -->
+        <div class="timeline-item">
+            <div class="timeline-dot"></div>
+            <div class="timeline-content">
+                <span class="year">2015-2018</span>
+                <h3 class="degree">5ème → 3ème</h3>
+                <p class="institution">Collège Gérard Philipe</p>
+                <div class="image-section">
+                    <img src="https://www.pagesjaunes.fr/media/newdam/preset-export-large/2f/ca/70/00/00/a6/00/d3/05/e0/5d3f2fca700000a600d305e0/5d3f2fca700000a600d305e1.jpg" 
+                         alt="Collège Gérard Philipe" class="school-image">
+                </div>
+            </div>
+        </div>
+
+        <!-- Seconde -->
+        <div class="timeline-item">
+            <div class="timeline-dot"></div>
+            <div class="timeline-content">
+                <span class="year">2018-2019</span>
+                <h3 class="degree">2nde Générale</h3>
+                <p class="institution">Lycée Honoré de Balzac</p>
+                <div class="image-section">
+                    <img src="https://image.jimcdn.com/app/cms/image/transf/dimension=737x10000:format=jpg/path/s93fc90dc3abb9fe2/image/i4bd06ac0aa13b5c1/version/1602432646/image.jpg" 
+                         alt="Lycée Honoré de Balzac" class="school-image">
+                </div>
+            </div>
+        </div>
+
+        <!-- Première -->
+        <div class="timeline-item">
+            <div class="timeline-dot"></div>
+            <div class="timeline-content">
+                <span class="year">2019-2020</span>
+                <h3 class="degree">1ère Générale</h3>
+                <p class="institution">Lycée Paul Bert</p>
+                <div class="image-section">
+                    <img src="https://cloudfront-eu-central-1.images.arcpublishing.com/leparisien/EZIUG5QK2RUV3CTWZKHWWEALPY.png" 
+                         alt="Lycée Paul Bert" class="school-image">
+                </div>
+            </div>
+        </div>
+
+        <!-- Terminale -->
+        <div class="timeline-item">
+            <div class="timeline-dot"></div>
+            <div class="timeline-content">
+                <span class="year">2020-2022</span>
+                <h3 class="degree">BAC STL – SPCL - 1ère et Terminale Technologique</h3>
+                <p class="institution">Lycée Fresnel</p>
+                <div class="image-section">
+                    <img src="https://www.pagesjaunes.fr/media/newdam/preset-export-large/2d/f6/7d/00/00/0b/72/01/64/52/5d3f2df67d00000b72016452/5d3f2df67d00000b72016453.jpg" 
+                         alt="Lycée Fresnel" class="school-image">
+                </div>
+            </div>
+        </div>
+
+        <!-- BTS ABM -->
+        <div class="timeline-item">
+            <div class="timeline-dot"></div>
+            <div class="timeline-content">
+                <span class="year">2022-2023</span>
+                <h3 class="degree">BTS ABM – 1ère année</h3>
+                <p class="institution">Lycée ENCPB</p>
+                <div class="image-section">
+                    <img src="https://upload.wikimedia.org/wikipedia/commons/3/39/Ecole_nationale_de_physique%2C_chimie%2C_et_biologie_de_Paris.jpg" 
+                         alt="Lycée ENCPB" class="school-image">
+                </div>
+            </div>
+        </div>
+
+        <!-- BTS SIO -->
+        <div class="timeline-item">
+            <div class="timeline-dot"></div>
+            <div class="timeline-content">
+                <span class="year">2023-2026</span>
+                <h3 class="degree">BTS SIO (SLAM)</h3>
+                <p class="institution">École Nationale de Commerce de Paris</p>
+                <div class="image-section">
+                    <img src="https://www.enc-bessieres.org/wp-content/uploads/2021/01/IMG_5390-scaled-e1610381385584.jpg" 
+                         alt="École Nationale de Commerce de Paris" class="school-image">
+                </div>
+            </div>
+        </div>
+
+    </div>
+</div>
+
+<footer>
+    © 2025 - Thomas Nguyen | BTS SIO SLAM
+</footer>
+
+<!-- LIGHTBOX -->
+<div id="imageModal" class="modal">
+    <span class="close">&times;</span>
+    <img class="modal-content" id="modalImg">
+</div>
+
+<script>
+const modal = document.getElementById("imageModal");
+const modalImg = document.getElementById("modalImg");
+
+document.querySelectorAll(".school-image").forEach(img => {
+    img.addEventListener("click", () => {
+        modal.style.display = "flex";
+        modalImg.src = img.src;
+    });
+});
+
+document.querySelector(".close").onclick = () => {
+    modal.style.display = "none";
+};
+
+modal.onclick = (e) => {
+    if (e.target === modal) modal.style.display = "none";
+};
+</script>
+
+</body>
+</html>
+

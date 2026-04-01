@@ -1,0 +1,404 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<link rel="icon" type="image/png" href="https://img.pikbest.com/backgrounds/20191220/simple-style-dragon-and-phoenix-showing-auspicious-chinese-style-red-background_1908270.jpg!bw700">
+<link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;600;700;800&display=swap" rel="stylesheet">
+<title>Mes Certifications et Diplôme – Thomas Nguyen</title>
+
+<style>
+/* === RESET === */
+* { 
+  margin: 0; 
+  padding: 0; 
+  box-sizing: border-box; 
+}
+
+body {
+  font-family: "Poppins", Arial, sans-serif;
+  color: #f1f1f1;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  min-height: 100vh;
+  padding-top: 100px;
+  background: url('https://i.pinimg.com/originals/59/69/84/59698460a33a71e42ddf46e185e17737.gif') no-repeat center center fixed;
+  background-size: cover;
+  overflow-x: hidden;
+}
+
+/* Grille animée en arrière-plan */
+body::before {
+  content: '';
+  position: fixed;
+  top: 0; 
+  left: 0;
+  width: 100%; 
+  height: 100%;
+  background-image:
+    linear-gradient(rgba(255, 0, 255, 0.08) 1px, transparent 1px),
+    linear-gradient(90deg, rgba(0, 255, 255, 0.08) 1px, transparent 1px);
+  background-size: 50px 50px;
+  pointer-events: none;
+  opacity: 0.3;
+  z-index: -2;
+}
+
+/* === NAVIGATION FUTURISTE === */
+nav {
+  position: fixed;
+  top: 0; 
+  left: 0;
+  width: 100%;
+  display: flex;
+  justify-content: center;
+  flex-wrap: wrap;
+  background: rgba(10, 5, 25, 0.95);
+  backdrop-filter: blur(15px);
+  box-shadow: 0 0 30px rgba(255, 0, 255, 0.5);
+  z-index: 1000;
+  padding: 12px 20px;
+  border-bottom: 2px solid #ff00ff;
+}
+
+nav a {
+  color: #f1f1f1;
+  text-decoration: none;
+  margin: 6px 12px;
+  padding: 8px 15px;
+  font-weight: 500;
+  font-size: 0.9em;
+  border-radius: 8px;
+  border: 1px solid transparent;
+  transition: all 0.3s ease;
+  white-space: nowrap;
+}
+
+nav a:hover, nav a.active {
+  color: #ff00ff;
+  border-color: rgba(255, 0, 255, 0.5);
+  text-shadow: 0 0 10px #ff00ff;
+  background: rgba(255, 0, 255, 0.1);
+  transform: translateY(-2px);
+}
+
+/* === HEADER === */
+header { 
+  text-align: center; 
+  margin-bottom: 40px;
+  width: 90%;
+  max-width: 1200px;
+}
+
+header h1 {
+  font-size: 2.8em;
+  color: #ff00ff;
+  text-shadow: 0 0 20px rgba(255, 0, 255, 0.7);
+  margin-bottom: 10px;
+  animation: glow 2s ease-in-out infinite alternate;
+}
+
+@keyframes glow {
+  from { 
+    filter: drop-shadow(0 0 20px rgba(255, 0, 255, 0.8)); 
+    transform: scale(1); 
+  }
+  to { 
+    filter: drop-shadow(0 0 40px rgba(0, 255, 255, 1)); 
+    transform: scale(1.02); 
+  }
+}
+
+/* === SECTIONS === */
+section {
+  width: 90%;
+  max-width: 1200px;
+  background: rgba(20, 10, 40, 0.85);
+  padding: 30px;
+  border-radius: 20px;
+  margin-bottom: 40px;
+  box-shadow: 0 0 50px rgba(255, 0, 255, 0.3);
+  backdrop-filter: blur(10px);
+  border: 1px solid rgba(255, 0, 255, 0.2);
+  opacity: 0;
+  transform: translateY(50px);
+  transition: all 0.8s ease;
+}
+
+section.visible {
+  opacity: 1;
+  transform: translateY(0);
+}
+
+h2 { 
+  color: #ff00ff; 
+  margin-bottom: 25px; 
+  text-align: center; 
+  text-shadow: 0 0 15px rgba(255, 0, 255, 0.5);
+  font-size: 2em;
+}
+
+p { 
+  color: #e0e0e0; 
+  text-align: center; 
+  margin-bottom: 25px;
+  line-height: 1.6;
+}
+
+/* === CERTIFICATIONS === */
+.cert-container {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 30px;
+  margin-top: 20px;
+}
+
+.cert {
+  background: linear-gradient(135deg, rgba(30, 10, 50, 0.9), rgba(50, 20, 70, 0.8));
+  border-radius: 15px;
+  padding: 25px;
+  width: 100%;
+  max-width: 350px;
+  text-align: center;
+  box-shadow: 0 0 25px rgba(255, 0, 255, 0.2);
+  transition: all 0.4s ease;
+  opacity: 0;
+  transform: translateY(50px);
+  border: 1px solid rgba(255, 0, 255, 0.3);
+}
+
+.cert.visible {
+  opacity: 1;
+  transform: translateY(0);
+}
+
+.cert:hover {
+  transform: translateY(-10px) scale(1.03);
+  box-shadow: 0 0 40px rgba(255, 0, 255, 0.6);
+}
+
+.cert iframe {
+  width: 100%;
+  height: 400px;
+  border: none;
+  border-radius: 10px;
+  margin-bottom: 15px;
+  background: white;
+}
+
+.cert h3 { 
+  color: #ff00ff; 
+  margin: 15px 0 10px 0;
+  font-size: 1.4em;
+}
+
+.cert p { 
+  color: #ddd; 
+  margin-bottom: 5px;
+}
+
+.cert-date {
+  color: #aaa;
+  font-size: 0.9em;
+  margin-bottom: 15px;
+}
+
+/* Bouton de visualisation */
+.pdf-link {
+  display: inline-block;
+  margin-top: 10px;
+  padding: 8px 20px;
+  background: rgba(255, 0, 255, 0.2);
+  color: #ff00ff;
+  text-decoration: none;
+  border-radius: 5px;
+  border: 1px solid rgba(255, 0, 255, 0.4);
+  transition: all 0.3s ease;
+}
+
+.pdf-link:hover {
+  background: rgba(255, 0, 255, 0.3);
+  transform: translateY(-2px);
+  box-shadow: 0 0 15px rgba(255, 0, 255, 0.4);
+}
+
+/* === FOOTER === */
+footer {
+  text-align: center;
+  color: #aaa;
+  padding: 25px 0;
+  margin-top: 40px;
+  font-size: 0.9em;
+  border-top: 1px solid rgba(255, 0, 255, 0.3);
+  width: 90%;
+  max-width: 1200px;
+}
+
+/* === RESPONSIVE === */
+@media (max-width: 900px) {
+  nav { 
+    padding: 10px 0; 
+    overflow-x: auto;
+    justify-content: flex-start;
+    padding-left: 15px;
+  }
+  
+  nav a { 
+    margin: 5px 8px; 
+    font-size: 0.85em;
+    padding: 6px 12px;
+  }
+  
+  header h1 { 
+    font-size: 2em; 
+  }
+  
+  section {
+    padding: 20px;
+  }
+  
+  .cert { 
+    max-width: 100%;
+  }
+  
+  .cert iframe { 
+    height: 350px; 
+  }
+}
+
+@media (max-width: 600px) {
+  body {
+    padding-top: 120px;
+  }
+  
+  header h1 { 
+    font-size: 1.7em; 
+  }
+  
+  h2 {
+    font-size: 1.5em;
+  }
+  
+  .cert iframe { 
+    height: 300px; 
+  }
+}
+</style>
+</head>
+
+<body>
+
+<nav>
+  <a href="Portfolio_Final.html">Présentation</a>
+  <a href="Présentation BTS SIO.html">BTS SIO</a>
+  <a href="Certification.html" class="active">Certifications</a>
+  <a href="stage.html">Stages</a>
+  <a href="Mon CV.html">CV</a>
+  <a href="https://drive.google.com/file/d/1t2z4JzLr-dAYPv38y1x7jaCOUV2eSsbb/view" target="_blank">Tableau de synthèse</a>
+  <a href="Mes compétences.html">Compétences</a>
+  <a href="Développement informatique.html">Développement</a>
+  <a href="Mon Parcours.html">Cursus Scolaire</a>
+  <a href="veille informationnelle.html">Veille</a>
+  <a href="voyage.html">Voyages</a>
+  <a href="Contact.html">Contact</a>
+</nav>
+<br>
+<header>
+  <h1>Mes Certifications et Diplôme</h1>
+</header>
+
+<section>
+  <h2>Certifications obtenues</h2>
+  <p>Voici les certifications que j'ai obtenues :</p>
+
+  <div class="cert-container">
+    <div class="cert">
+      <h3>Certification PfX</h3>
+      <p class="cert-date">9 Décembre 2024</p>
+      <!-- URL corrigée pour Google Drive PDF -->
+      <iframe src="https://drive.google.com/file/d/1psa9wg_94pEFcyfA7N20F5CwBRNaM3j-/preview" 
+              allow="autoplay; fullscreen">
+      </iframe>
+      <a href="https://drive.google.com/file/d/1psa9wg_94pEFcyfA7N20F5CwBRNaM3j-/view" 
+         target="_blank" 
+         class="pdf-link">
+        Ouvrir en plein écran
+      </a>
+    </div>
+
+    <div class="cert">
+      <h3>MOOC ANSSI</h3>
+      <p class="cert-date">Décembre 2023</p>
+      <iframe src="https://drive.google.com/file/d/1EWXzDYll9I6LRG2Iu2EtdAn17pDiGV87/preview" 
+              allow="autoplay; fullscreen">
+      </iframe>
+      <a href="https://drive.google.com/file/d/1EWXzDYll9I6LRG2Iu2EtdAn17pDiGV87/view" 
+         target="_blank" 
+         class="pdf-link">
+        Ouvrir en plein écran
+      </a>
+    </div>
+
+    <div class="cert">
+      <h3>JavaScript Essential 1</h3>
+      <p class="cert-date">21 Février 2025</p>
+      <iframe src="https://drive.google.com/file/d/1rfJypqJTsyzP9y7hG-iHmTZ7Pzo8JUtd/preview" 
+              allow="autoplay; fullscreen">
+      </iframe>
+      <a href="https://drive.google.com/file/d/1rfJypqJTsyzP9y7hG-iHmTZ7Pzo8JUtd/view" 
+         target="_blank" 
+         class="pdf-link">
+        Ouvrir en plein écran
+      </a>
+    </div>
+  </div>
+</section>
+
+<footer>© 2025 - Thomas Nguyen | BTS SIO SLAM</footer>
+
+<script>
+// Animation apparition au scroll
+const observer = new IntersectionObserver(entries => {
+  entries.forEach(entry => {
+    if (entry.isIntersecting) {
+      entry.target.classList.add('visible');
+    }
+  });
+}, { 
+  threshold: 0.1,
+  rootMargin: '0px 0px -50px 0px'
+});
+
+// Observer les sections et les cartes de certification
+document.querySelectorAll('section, .cert').forEach(el => {
+  observer.observe(el);
+});
+
+// Animation au chargement de la page
+window.addEventListener('load', () => {
+  document.querySelector('header').style.opacity = '1';
+  document.querySelector('header').style.transform = 'translateY(0)';
+});
+
+// Smooth scroll pour la navigation
+document.querySelectorAll('nav a').forEach(anchor => {
+  anchor.addEventListener('click', function(e) {
+    if (this.getAttribute('href').startsWith('#')) {
+      e.preventDefault();
+      const targetId = this.getAttribute('href');
+      const targetElement = document.querySelector(targetId);
+      if (targetElement) {
+        window.scrollTo({
+          top: targetElement.offsetTop - 80,
+          behavior: 'smooth'
+        });
+      }
+    }
+  });
+});
+</script>
+
+</body>
+</html>

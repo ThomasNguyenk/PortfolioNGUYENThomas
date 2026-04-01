@@ -1,0 +1,232 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Contact – Thomas Nguyen</title>
+<link rel="icon" type="image/png" href="https://img.pikbest.com/backgrounds/20191220/simple-style-dragon-and-phoenix-showing-auspicious-chinese-style-red-background_1908270.jpg!bw700">
+<link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;600;700;800&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
+
+<style>
+/* RESET */
+* { margin:0; padding:0; box-sizing:border-box; }
+
+/* BODY */
+body {
+    font-family: "Poppins", sans-serif;
+    background: url('https://i.pinimg.com/originals/59/69/84/59698460a33a71e42ddf46e185e17737.gif') no-repeat center center fixed;
+    background-size: cover;
+    color: #f1f1f1;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    min-height: 100vh;
+    padding-top: 130px;
+    overflow-x: hidden;
+}
+
+/* === MENU FUTURISTE IDENTIQUE À CELUI DU 1ER CODE === */
+nav {
+  position: fixed;
+  top:0; left:0;
+  width:100%;
+  display:flex;
+  justify-content:center;
+  flex-wrap:wrap;
+  background: rgba(10,5,25,0.95);
+  backdrop-filter: blur(15px);
+  box-shadow:0 0 30px rgba(255,0,255,0.5);
+  z-index:1000;
+  padding:15px 40px;
+  border-bottom:2px solid #ff00ff;
+}
+
+nav a {
+  color:#f1f1f1;
+  text-decoration:none;
+  margin:8px 15px;
+  padding:8px 15px;
+  font-weight:500;
+  font-size:0.9em;
+  border-radius:8px;
+  border:1px solid transparent;
+  transition: all 0.3s ease;
+  white-space: nowrap;
+}
+
+nav a:hover, nav a.active {
+  color:#ff00ff;
+  border-color: rgba(255,0,255,0.5);
+  text-shadow: 0 0 10px #ff00ff;
+  background: rgba(255,0,255,0.1);
+  transform: translateY(-2px);
+}
+
+/* === FORMULAIRE CONTACT === */
+main {
+    width: 90%;
+    max-width: 600px;
+    background: rgba(0,0,0,0.6);
+    border-left: 4px solid #ff00ff;
+    padding: 40px;
+    border-radius: 20px;
+    box-shadow: 0 0 25px rgba(255,0,255,0.2);
+    backdrop-filter: blur(12px);
+    margin-bottom: 40px;
+    animation: fadeUp 1.2s ease;
+}
+@keyframes fadeUp {
+    from { opacity:0; transform: translateY(40px); }
+    to { opacity:1; transform: translateY(0); }
+}
+
+main h2 {
+    color: #ff00ff;
+    border-left: 4px solid #ff00ff;
+    padding-left: 10px;
+    margin-bottom: 20px;
+    font-size: 1.6em;
+}
+
+main label {
+    display:block;
+    margin:10px 0 5px;
+    color:#ff00ff;
+}
+
+main input, main textarea {
+    width: 100%;
+    padding:10px;
+    margin-bottom:15px;
+    border-radius:8px; 
+    border:none;
+    background:#0b0c10;
+    color:#fff;
+    outline:none; 
+    box-shadow:0 0 10px rgba(255,0,255,0.2);
+    font-size:1em;
+}
+
+main input:focus, main textarea:focus {
+    box-shadow: 0 0 20px #ff00ff;
+}
+
+main button {
+    width: 100%; padding:10px;
+    background: linear-gradient(90deg,#ff00ff,#00ffff);
+    border:none; 
+    border-radius:8px;
+    font-weight:700; 
+    color:#0b0c10;
+    cursor:pointer; 
+    transition: all 0.3s ease;
+}
+
+main button:hover {
+    transform: scale(1.05);
+    box-shadow:0 0 20px #ff00ff;
+}
+
+/* === RÉSEAUX SOCIAUX === */
+.socials {
+    display:flex;
+    justify-content:center;
+    gap:15px;
+    margin-top:20px;
+}
+
+.socials a {
+    width:50px; height:50px;
+    display:flex;
+    align-items:center;
+    justify-content:center;
+    border-radius:50%;
+    background:#1f2029;
+    color:#ff00ff;
+    font-size:1.5em;
+    box-shadow:0 0 10px rgba(255,0,255,0.3);
+    transition:0.3s;
+}
+
+.socials a:hover {
+    transform:scale(1.2);
+    background: linear-gradient(135deg,#ff00ff,#00ffff);
+    box-shadow:0 0 20px #ff00ff;
+}
+
+/* FOOTER */
+footer {
+    text-align:center;
+    color:#aaa;
+    padding:20px 0;
+    font-size:0.9em;
+}
+
+/* RESPONSIVE */
+@media(max-width:900px){
+    nav { padding:10px 20px; }
+}
+</style>
+</head>
+<body>
+
+<!-- MENU FUTURISTE -->
+<nav>
+  <a href="Portfolio_Final.html">Présentation</a>
+  <a href="Présentation BTS SIO.html">BTS SIO</a>
+  <a href="Certification.html">Certifications</a>
+  <a href="stage.html">Stages</a>
+  <a href="Mon CV.html">CV</a>
+  <a href="https://drive.google.com/file/d/1t2z4JzLr-dAYPv38y1x7jaCOUV2eSsbb/view" target="_blank">Tableau de synthèse</a>
+  <a href="Mes compétences.html">Compétences</a>
+  <a href="Développement informatique.html">Développement</a>
+  <a href="Mon Parcours.html">Cursus Scolaire</a>
+  <a href="veille informationnelle.html">Veille</a>
+  <a href="voyage.html">Voyages</a>
+  <a href="Contact.html" class="active">Contact</a>
+</nav>
+
+<main>
+<h2>Contactez-moi</h2>
+<form id="contactForm">
+    <label for="name">Nom</label>
+    <input type="text" id="name" name="name" placeholder="Votre nom" required>
+
+    <label for="email">Email</label>
+    <input type="email" id="email" name="email" placeholder="Votre email" required>
+
+    <label for="message">Message</label>
+    <textarea id="message" name="message" rows="5" placeholder="Votre message" required></textarea>
+
+    <button type="submit">Envoyer</button>
+</form>
+
+<div class="socials">
+    <a href="https://www.linkedin.com/in/thomasnguyenparis/" target="_blank"><i class="fab fa-linkedin-in"></i></a>
+    <a href="https://gitlab.com/thomasnguyentran49" target="_blank"><i class="fab fa-gitlab"></i></a>
+    <a href="https://instagram.com" target="_blank"><i class="fab fa-instagram"></i></a>
+</div>
+</main>
+
+<footer>
+© 2025 Thomas Nguyen | BTS SIO SLAM
+</footer>
+
+<script>
+const form = document.getElementById('contactForm');
+form.addEventListener('submit', e=>{
+    e.preventDefault();
+    const name = form.name.value.trim();
+    const email = form.email.value.trim();
+    const message = form.message.value.trim();
+    if(name && email && message){
+        alert(`Merci ${name}, votre message a été envoyé !`);
+        form.reset();
+    } else {
+        alert('Veuillez remplir tous les champs.');
+    }
+});
+</script>
+</body>
+</html>

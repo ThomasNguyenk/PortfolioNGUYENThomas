@@ -1,0 +1,578 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Mes Voyages & Découvertes</title>
+<link rel="icon" type="image/png" href="https://img.pikbest.com/backgrounds/20191220/simple-style-dragon-and-phoenix-showing-auspicious-chinese-style-red-background_1908270.jpg!bw700">
+<link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+
+<style>
+*{margin:0;padding:0;box-sizing:border-box;}
+
+body{
+  font-family:"Poppins",Arial,sans-serif;
+  color:#f1f1f1;
+  display:flex;
+  flex-direction:column;
+  align-items:center;
+  min-height:100vh;
+  padding-top:130px;
+  background:url('https://i.pinimg.com/originals/59/69/84/59698460a33a71e42ddf46e185e17737.gif') no-repeat center center fixed;
+  background-size:cover;
+  overflow-x:hidden;
+}
+
+body::before{
+  content:'';
+  position:fixed;
+  top:0;left:0;
+  width:100%;height:100%;
+  background-image:
+    linear-gradient(rgba(255,0,255,0.08) 1px, transparent 1px),
+    linear-gradient(90deg, rgba(0,255,255,0.08) 1px, transparent 1px);
+  background-size:50px 50px;
+  pointer-events:none;
+  opacity:0.3;
+  z-index: -1;
+}
+
+nav{
+  position:fixed;
+  top:0;left:0;
+  width:100%;
+  display:flex;
+  justify-content:center;
+  flex-wrap:wrap;
+  background:rgba(10,5,25,0.95);
+  backdrop-filter:blur(15px);
+  box-shadow:0 0 30px rgba(255,0,255,0.5);
+  z-index:1000;
+  padding:15px 40px;
+  border-bottom:2px solid #ff00ff;
+}
+nav a{
+  color:#f1f1f1;
+  text-decoration:none;
+  margin:8px 15px;
+  padding:8px 15px;
+  font-weight:500;
+  font-size:0.9em;
+  border-radius:8px;
+  border:1px solid transparent;
+  transition:0.3s;
+  white-space:nowrap;
+}
+nav a:hover, nav a.active{
+  color:#ff00ff;
+  border-color:rgba(255,0,255,0.5);
+  text-shadow:0 0 10px #ff00ff;
+  background:rgba(255,0,255,0.1);
+  transform:translateY(-2px);
+}
+
+header{
+  text-align:center;
+  margin-bottom:40px;
+  width: 90%;
+  max-width: 1200px;
+}
+header h1{
+  font-size:2.5rem;
+  color:#ff00ff;
+  text-shadow:0 0 15px rgba(255,0,255,0.5);
+  margin-bottom: 15px;
+}
+header p{
+  color:#cfcfcf;
+  font-size:1.1rem;
+  margin-top:10px;
+}
+
+/* === TABLEAU === */
+.table-container {
+  width: 90%;
+  max-width: 1200px;
+  margin: 0 auto 60px;
+  background: rgba(20, 10, 40, 0.85);
+  border-radius: 20px;
+  padding: 30px;
+  box-shadow: 0 0 50px rgba(255, 0, 255, 0.3);
+  backdrop-filter: blur(10px);
+  border: 1px solid rgba(255, 0, 255, 0.2);
+}
+
+.travel-table {
+  width: 100%;
+  border-collapse: collapse;
+  margin-top: 20px;
+}
+
+.travel-table th {
+  background: linear-gradient(135deg, rgba(255, 0, 255, 0.3), rgba(0, 255, 255, 0.3));
+  color: #fff;
+  padding: 20px;
+  text-align: left;
+  font-size: 1.2em;
+  border-bottom: 2px solid #ff00ff;
+}
+
+.travel-table td {
+  padding: 25px;
+  vertical-align: top;
+  border-bottom: 1px solid rgba(255, 0, 255, 0.2);
+  transition: background 0.3s ease;
+}
+
+.travel-table tr:hover td {
+  background: rgba(255, 0, 255, 0.1);
+}
+
+.travel-table tr:last-child td {
+  border-bottom: none;
+}
+
+/* Colonne Destination */
+.destination-cell {
+  width: 25%;
+}
+
+.destination-title {
+  color: #ff00ff;
+  font-size: 1.3em;
+  margin-bottom: 8px;
+  text-shadow: 0 0 10px rgba(255, 0, 255, 0.4);
+}
+
+.destination-date {
+  color: #00ffff;
+  font-size: 0.9em;
+  margin-bottom: 15px;
+}
+
+.destination-desc {
+  color: #e0e0e0;
+  font-size: 0.95em;
+  line-height: 1.5;
+}
+
+/* Colonne Images */
+.images-cell {
+  width: 75%;
+}
+
+.images-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(150px, 1fr));
+  gap: 15px;
+  margin-top: 10px;
+}
+
+.images-grid img {
+  width: 100%;
+  height: 120px;
+  object-fit: cover;
+  border-radius: 10px;
+  cursor: pointer;
+  transition: all 0.3s ease;
+  border: 2px solid transparent;
+}
+
+.images-grid img:hover {
+  transform: scale(1.05);
+  border-color: #ff00ff;
+  box-shadow: 0 0 20px rgba(255, 0, 255, 0.5);
+}
+
+.image-count {
+  color: #aaa;
+  font-size: 0.9em;
+  margin-top: 10px;
+  text-align: center;
+}
+
+/* Responsive Table */
+@media (max-width: 900px) {
+  .table-container {
+    padding: 20px;
+  }
+  
+  .travel-table {
+    display: block;
+  }
+  
+  .travel-table thead {
+    display: none;
+  }
+  
+  .travel-table tbody,
+  .travel-table tr,
+  .travel-table td {
+    display: block;
+    width: 100%;
+  }
+  
+  .travel-table tr {
+    margin-bottom: 30px;
+    background: rgba(30, 10, 50, 0.9);
+    border-radius: 15px;
+    padding: 20px;
+  }
+  
+  .travel-table td {
+    padding: 15px 0;
+    border: none;
+  }
+  
+  .destination-cell,
+  .images-cell {
+    width: 100%;
+  }
+  
+  .images-grid {
+    grid-template-columns: repeat(auto-fill, minmax(120px, 1fr));
+  }
+  
+  .images-grid img {
+    height: 100px;
+  }
+}
+
+/* LIGHTBOX */
+#lightbox{
+  position:fixed;
+  inset:0;
+  background:rgba(0,0,0,0.85);
+  backdrop-filter:blur(5px);
+  display:none;
+  justify-content:center;
+  align-items:center;
+  z-index:9999;
+}
+#lightbox img{
+  max-width:90%;
+  max-height:85%;
+  border-radius:12px;
+  box-shadow:0 0 40px rgba(255,0,255,0.6);
+}
+#lightbox h3{
+  color:#ff00ff;
+  margin-top:15px;
+  text-align:center;
+  font-size:1.2rem;
+}
+
+.nav-arrow {
+  position: absolute;
+  top: 50%;
+  transform: translateY(-50%);
+  color: #ff00ff;
+  font-size: 3em;
+  cursor: pointer;
+  user-select: none;
+  padding: 10px 15px;
+  background: rgba(10, 5, 25, 0.7);
+  border-radius: 5px;
+  z-index: 10000;
+  transition: 0.3s;
+  text-shadow: 0 0 10px rgba(255, 0, 255, 0.8);
+}
+.nav-arrow:hover {
+  background: rgba(255, 0, 255, 0.2);
+  color: #fff;
+}
+#prev-btn { left: 20px; }
+#next-btn { right: 20px; }
+
+body.lightbox-open{
+  overflow:hidden;
+}
+
+/* FOOTER */
+footer{
+  text-align:center;
+  color:#aaa;
+  padding:25px 0;
+  font-size:0.95rem;
+  border-top:1px solid rgba(255,0,255,0.3);
+  width: 90%;
+  max-width: 1200px;
+  margin-top: 40px;
+}
+</style>
+</head>
+
+<body>
+
+<nav>
+  <a href="Portfolio_Final.html">Présentation</a>
+  <a href="Présentation BTS SIO.html">BTS SIO</a>
+  <a href="Certification.html">Certifications</a>
+  <a href="stage.html">Stages</a>
+  <a href="Mon CV.html">CV</a>
+  <a href="https://drive.google.com/file/d/1t2z4JzLr-dAYPv38y1x7jaCOUV2eSsbb/view" target="_blank">Tableau de synthèse</a>
+  <a href="Mes compétences.html">Compétences</a>
+  <a href="Développement informatique.html">Développement</a>
+  <a href="Mon Parcours.html">Cursus Scolaire</a>
+  <a href="veille informationnelle.html">Veille</a>
+  <a href="voyage.html" class="active">Voyages</a>
+  <a href="Contact.html">Contact</a>
+</nav>
+<br>
+<header>
+  <br>
+  <h1>Mes Voyages & Découvertes</h1>
+  <p>Retrouvez toutes mes destinations et galeries de voyages scolaires et personnels.</p>
+</header>
+
+<div class="table-container">
+  <table class="travel-table">
+    <thead>
+      <tr>
+        <th>Destination</th>
+        <th>Photos</th>
+      </tr>
+    </thead>
+    <tbody id="voyages-table-body">
+      <!-- Le contenu sera généré par JavaScript -->
+    </tbody>
+  </table>
+</div>
+
+<div id="lightbox">
+  <span class="nav-arrow" id="prev-btn">‹</span>
+  <span class="nav-arrow" id="next-btn">›</span>
+  <div style="text-align:center;">
+    <img src="" alt="">
+    <h3 id="lightbox-title"></h3>
+  </div>
+</div>
+
+<footer>© 2025 - Thomas Nguyen | BTS SIO SLAM</footer>
+
+<script>
+// ---- LISTE DES VOYAGES ----
+const voyages = [
+  { 
+    titre:"🇪🇸 Espagne – Voyage scolaire", 
+    date:"2018",
+    description:"Voyage scolaire à Tolède, Madrid et autres villes espagnoles pour découvrir la culture et l'histoire de l'Espagne.",
+    images:[
+      "https://upload.wikimedia.org/wikipedia/commons/3/3b/Catedral_de_Toledo_%28Spain%29_y_Palacio_Arzobispal_%28cropped%29.jpg",
+      "https://lp-cms-production.imgix.net/2023-07/shutterstockeditorial1283669521.jpg",
+      "https://cultura.castillalamancha.es/sites/default/files/styles/blog_800x600/public/2021-04/DSC04530_0.JPG?itok=1sGYWvzv",
+      "https://www.aspasios.com/assets/themes/www.aspasios.com/img/media/1732550706_snippet_museo_sede_principal_6.jpg",
+      "https://upload.wikimedia.org/wikipedia/commons/c/c1/Palacio_de_Comunicaciones_-_47.jpg",
+      "https://offloadmedia.feverup.com/madridsecreto.co/wp-content/uploads/2022/11/27170118/Gran-Via-1024x683.jpg",
+      "https://madridtickets.tours/wp-content/uploads/2023/07/santiago-bernabeu-stadium-tour-1.jpg",
+      "https://images.bfmtv.com/iRCN9MUgVewpZ2EYS7bghC8F1T8=/54x3:1446x786/images/-815702.jpg"
+    ]
+  },
+  { 
+    titre:"🛳️ Croisière Méditerranée", 
+    date:"Avril 2016",
+    description:"Croisière en Méditerranée avec escales en Italie et découverte des villes côtières.",
+    images:[
+      "https://silc.fr/wp-content/uploads/2025/02/Photos-blog-8.webp",
+      "https://media-cdn.tripadvisor.com/media/attractions-splice-spp-674x446/12/7c/f4/da.jpg",
+      "https://www.sicile-sicilia.net/wp-content/uploads/2015/10/palermo_san_domenico_7740.jpg",
+      "https://cdn11.bigcommerce.com/s-65czjvslu1/product_images/uploaded_images/regions-italie.jpg",
+      "https://www.shutterstock.com/image-photo/drone-view-above-old-town-600nw-2396323585.jpg",
+      "https://www.msccruises.ca/fr/nos-croisieres/notre-flotte/-/media/global%20contents/ships/fleet/Poesia/MSC_POESIA_MSC16007018"
+    ]
+  },
+  { 
+    titre:"🌏 Asie – Vietnam & Thaïlande", 
+    date:"2016",
+    description:"Voyage en Asie du Sud-Est avec visite du Vietnam et de la Thaïlande.",
+    images:[
+      "https://www.so-vietnam-travel.com/images/destinations/bigstock--158691818.jpg",
+      "https://app-api.glodival.vn/storage/4/images/VPvFtWE9zg91lX1r8NXSoCy75YhLdzGKEIaCRCJa.png",
+      "https://www.routes-de-thailande.com/app/uploads/sites/40/2020/01/temple-wat-mahathat-1.jpeg",
+      "https://www.destinationbangkok-fr.com/wp-content/uploads/2018/03/circuit-decouverte-bangkok-539x539.jpg",
+      "https://res.klook.com/image/upload/fl_lossy.progressive,q_60/Mobile/City/piljuef8ykc7eewsaloh.jpg",
+      "https://izitour.com/media/blog/things-to-do-in-da-nang-at-night.webp",
+      "https://statics.getnofilter.com/photos/small/f9373285-7b5e-47d9-9890-200335f625cb.webp",
+      "https://image.lecourrier.vn/uploaded/2020/8/27/15581343526-2701-2.png",
+      "https://www.indochina-junk.com/wp-content/uploads/2023/09/Tien-Ong-Cave-1-1.jpg",
+      "https://vietnamdragontravel.com/hinhanh/sanpham/croisiere-en-baie-halong-sur-jonque-orchid-halong-3-jours-2-nuits-8.jpg"
+    ]
+  },
+  { 
+    titre:"🇳🇱 Amsterdam", 
+    date:"2025",
+    description:"Séjour à Amsterdam avec visite des canaux, musées et sites historiques.",
+    images:[
+      "https://www.amsterdamtips.com/news/wp-content/uploads/2024/03/gvb-tram-14-amsterdam.jpg",
+      "https://coursdefrançais.net/annefrank/annexe_plan.jpg",
+      "https://i0.wp.com/www.passion-amsterdam.fr/wp-content/uploads/2024/11/2024-10-31-2.jpg?resize=1600%2C1200&ssl=1",
+      "https://cdn-imgix.headout.com/mircobrands-content/image/8dbc63b0042a0310083c7f90cd6d246d-adrien-olichon-QRtym77B6xk-unsplash.jpg",
+      "https://www.vanupied.com/wp-content/uploads/1024px-NationaalMonumentVanuitReuzenrad.jpg",
+      "https://image.jimcdn.com/app/cms/image/transf/dimension=519x10000:format=jpg/path/s9e2d435912d13788/image/i7bd1a1b7a37fdf48/version/1554889623/image.jpg"
+    ]
+  },
+  { 
+    titre:"🏔️ Savoie & Suisse", 
+    date:"2004 – 2024",
+    description:"Séjours réguliers en Savoie et en Suisse pour profiter des montagnes et lacs.",
+    images:[
+      "https://www.thononlesbains.com/cache/images/11769813_apidae-fiche-header.jpg",
+      "https://genevaboats.com/wp-content/uploads/2019/04/1-r.jpg",
+      "https://images.locationscout.net/2020/01/fort-barraux-france-241a.webp?h=1400&q=80",
+      "https://img.francerent.com/attractions/les-charmettes-maison-de-jean-jacques-rousseau-chambery.jpg?w=400&dpr=2.6",
+      "https://prestigetraditions.com/wp-content/uploads/2018/01/unnamed31.png",
+      "https://allevard.stationverte.com/visuels/full/20201206_ALLEVARD-10.png",
+      "https://cdn-s-www.leprogres.fr/images/D5B55314-7688-4866-925E-3F09D5A80040/NW_raw/l-abbaye-de-hautecombe-au-bord-du-lac-d-aix-les-bains-photo-audrey-poligny-1515011088.jpg",
+      "https://woody.cloudly.space/app/uploads/chartreuse-tourisme/2020/03/thumbs/chateau-jardins-touvet-1920x960-crop-1588079850.jpg",
+      "https://lh4.googleusercontent.com/proxy/WW1bN36LH0rgUj6o0PsnDRJAmTLKVtBr1bf_BtUg3A9n_bDUqfwlsGOeywqa2Ik6yroXwVxE8ltEczuv5G1hkoch",
+      "https://phrmeseng.rosselcdn.net/sites/default/files/dpistyles_v2/ena_16_9_extra_big/2022/06/14/node_42346/150207/public/2022/06/14/B9731183712Z.1_20220614162835_000%2BGQCKMH7G5.1-0.jpg?itok=M9PM1J4J1655446307"
+    ]
+  },
+  {  
+    titre:"🇫🇷 France", 
+    date:"2003 – 2025",
+    description:"Voyages à travers la France : côte méditerranéenne, Normandie, Provence, etc.",
+    images:[
+      "https://www.les-pyrenees-orientales.com/Galeries/Villages/ArgelesSurMerPlage/1200/ArgelesSurMerPlage_005.jpg",
+      "https://www.petitfute.com/medias/mag/38091/originale/AdobeStock_437239673-1024x683.jpeg",
+      "https://laramoneta.com/wp-content/uploads/2022/02/bains-de-saint-thomas-001.jpg",
+      "https://paysdesaintjeandemonts.fr/app/uploads/iris-images/7065/webcam-saintjeandemonts-1920x1080-f50_50.webp",
+      "https://la-yole.bontempo.fr/wp-content/uploads/sites/2/2022/10/iStock-1278823602-scaled.jpg",
+      "https://www.je-papote.com/wp-content/uploads/2020/06/avant-port-cap-agde-800x533.jpg",
+      "https://www.mydemenageur.com/blog/wp-content/uploads/2021/08/centre-ville-beziers.png",
+      "https://legrandmontpellier.fr/wp-content/uploads/2020/04/plage-du-casino-valras-plage-1-scaled.jpg",
+      "https://www.nateve.com/images_new/residence-slide-1.jpg",
+      "https://i.f1g.fr/media/cms/704x396_cropupscale/2025/03/27/b0c241afc2de159ba11678ce644a94d8d4b2a994a72d855fb298c9f2a8c49268.jpg",
+      "https://www.hotel-graslin.com/bases/visite_image/grande/24/passage-pommeraye-nantes.jpg",
+      "https://normandielovers.fr/wp-content/uploads/2023/06/Que-faire-Deauville-voir-visiter.jpeg",
+      "https://geneva.crowneplaza.com/wp-content/uploads/2024/07/crowne-plaza-geneva-city-1.jpg",
+      "https://www.camping-marseillan.com/wp-content/uploads/sites/15/2021/08/homair_047815_ori_2048px-2.jpg",
+      "https://fonciers-en-debat.com/wp-content/uploads/Lavenue-de-la-Mer-le-13-mai-2020-et-ses-commerces-en-majorit%C3%A9-ferm%C3%A9s-c-J-Vincent.jpg",
+      "https://www.je-papote.com/wp-content/uploads/2020/06/avant-port-cap-agde-800x533.jpg",
+      "https://legrandmontpellier.fr/wp-content/uploads/2020/04/plage-du-casino-valras-plage-1-scaled.jpg",
+      "https://tvsudmagazine.fr/wp-content/uploads/2025/07/182A2495-780x470.jpeg",
+      "https://www.legrandnarbonne.com/fileadmin/_processed_/3/0/csm_Les-terrasses-page-de-detail_706ddde8a4.jpg",
+      "https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcQz9SfLsnG0Vzzb3hJL5D2uJW_2FYQPUXuEGA&s",
+      "https://inventaire.patrimoines.laregion.fr/img/c8cedebe-3127-4bba-8d4c-ea7d559f3b2f",
+      "https://www.nateve.com/images_new/residence-slide-1.jpg",
+      "https://diegoenfrance.com/wp-content/uploads/2024/08/things-to-do-in-marseille_37.webp",
+      "https://mademoisellebonplan.fr/wp-content/uploads/2020/11/bezier-ville-bonplan-75-1024x683.jpg",
+      "https://www.legrandnarbonne.com/fileadmin/_processed_/3/0/csm_Les-terrasses-page-de-detail_4bc58bbfbf.jpg"
+    ]
+  }
+];
+
+// ---- LISTE DE TOUTES LES IMAGES ----
+const allImages = [];
+voyages.forEach(v => {
+  v.images.forEach(imgUrl => {
+    allImages.push({ url: imgUrl, title: v.titre });
+  });
+});
+
+let currentImageIndex = -1;
+
+// ---- GÉNÉRATION DU TABLEAU ----
+const tableBody = document.getElementById("voyages-table-body");
+
+voyages.forEach(voyage => {
+  const row = document.createElement("tr");
+  
+  // Colonne Destination
+  const destinationCell = document.createElement("td");
+  destinationCell.className = "destination-cell";
+  destinationCell.innerHTML = `
+    <div class="destination-title">${voyage.titre}</div>
+    <div class="destination-date">${voyage.date}</div>
+    <div class="destination-desc">${voyage.description}</div>
+  `;
+  
+  // Colonne Images
+  const imagesCell = document.createElement("td");
+  imagesCell.className = "images-cell";
+  
+  const imagesGrid = document.createElement("div");
+  imagesGrid.className = "images-grid";
+  
+  // Ajouter les images
+  voyage.images.forEach((imgUrl, imgIndex) => {
+    const img = document.createElement("img");
+    img.src = imgUrl;
+    img.alt = voyage.titre;
+    img.loading = "lazy";
+    
+    // Trouver l'index global de cette image
+    const globalIndex = allImages.findIndex(item => item.url === imgUrl && item.title === voyage.titre);
+    
+    img.onclick = () => openLightbox(globalIndex);
+    
+    imagesGrid.appendChild(img);
+  });
+  
+  const imageCount = document.createElement("div");
+  imageCount.className = "image-count";
+  imageCount.textContent = `${voyage.images.length} photo${voyage.images.length > 1 ? 's' : ''}`;
+  
+  imagesCell.appendChild(imagesGrid);
+  imagesCell.appendChild(imageCount);
+  
+  row.appendChild(destinationCell);
+  row.appendChild(imagesCell);
+  tableBody.appendChild(row);
+});
+
+// ---- LIGHTBOX ----
+const lightbox = document.getElementById("lightbox");
+const lightboxImg = lightbox.querySelector("img");
+const lightboxTitle = document.getElementById("lightbox-title");
+const prevBtn = document.getElementById("prev-btn");
+const nextBtn = document.getElementById("next-btn");
+
+function displayImage(index){
+  if(index >= 0 && index < allImages.length){
+    currentImageIndex = index;
+    lightboxImg.src = allImages[index].url;
+    lightboxTitle.textContent = allImages[index].title;
+  }
+}
+
+function openLightbox(index){
+  document.body.classList.add("lightbox-open");
+  lightbox.style.display = "flex";
+  displayImage(index);
+}
+
+function closeLightbox(){
+  lightbox.style.display = "none";
+  document.body.classList.remove("lightbox-open");
+}
+
+function navigate(direction){
+  let newIndex = currentImageIndex + direction;
+  if(newIndex < 0) newIndex = allImages.length - 1;
+  if(newIndex >= allImages.length) newIndex = 0;
+  displayImage(newIndex);
+}
+
+prevBtn.addEventListener("click", e => {
+  e.stopPropagation();
+  navigate(-1);
+});
+nextBtn.addEventListener("click", e => {
+  e.stopPropagation();
+  navigate(1);
+});
+
+lightbox.addEventListener("click", closeLightbox);
+
+document.addEventListener('keydown', e => {
+  if(lightbox.style.display === "flex"){
+    if(e.key === "ArrowLeft") navigate(-1);
+    if(e.key === "ArrowRight") navigate(1);
+    if(e.key === "Escape") closeLightbox();
+  }
+});
+</script>
+
+</body>
+</html>
